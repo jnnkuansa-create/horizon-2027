@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#C2542D" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="Horizon 2027" />
+<title>Horizon 2027 · Personal Vision Dashboard</title>
+<style>
+:root{
+  --bg:#FAF5EE;--surface:#FFFCF8;--alt:#F1E8DC;--ink:#221813;--muted:#6A584C;
+  --primary:#C2542D;--soft:#F6DFD4;--sec:#486B58;--accent:#CA8E2F;--border:#E4D8C9;
+  --warn-bg:#FBE9CF;--warn-ink:#7B480A;--ok-bg:#DDEAE1;--ok-ink:#214A34;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;padding-bottom:96px}
+.wrap{max-width:680px;margin:0 auto;padding:14px 14px 24px}
+.hero{background:linear-gradient(135deg,var(--primary),var(--sec));color:#fff;border-radius:24px;padding:20px 18px;margin-bottom:14px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+.eyebrow{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700;opacity:.9}
+.hero h1{font-family:Georgia,serif;font-size:27px;line-height:1.15;margin-bottom:8px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px;font-size:11px;font-weight:600}
+.icon-btn{background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:12px;padding:8px 11px;font-size:13px;font-weight:600;cursor:pointer;min-height:40px}
+.banner{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:13px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.banner.warn{background:var(--warn-bg);border-color:rgba(123,72,10,.3);color:var(--warn-ink)}
+.banner.ok{background:var(--ok-bg);border-color:rgba(33,74,52,.25);color:var(--ok-ink)}
+.banner h3{font-size:14px;margin-bottom:2px}
+.banner p{font-size:12px;opacity:.9}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+h2{font-family:Georgia,serif;font-size:22px}
+button{border:none;border-radius:12px;padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;min-height:42px}
+.btn-p{background:var(--primary);color:#fff}
+.btn-s{background:var(--alt);color:var(--ink)}
+.btn-w{background:var(--warn-ink);color:var(--warn-bg)}
+.btn-d{background:transparent;color:#B33A2E;border:1px solid #B33A2E}
+.seg{display:flex;gap:6px;background:var(--alt);padding:4px;border-radius:14px;margin-bottom:12px}
+.seg button{flex:1;background:transparent;color:var(--muted);min-height:38px;padding:6px 10px}
+.seg button.active{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:15px;margin-bottom:12px}
+.card.postponed{opacity:.68}
+.badge{display:inline-block;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:var(--soft);color:var(--primary)}
+.badge.muted{background:var(--alt);color:var(--muted)}
+.g-title{font-family:Georgia,serif;font-size:19px;margin:5px 0 3px}
+.meta{font-size:12px;color:var(--muted)}
+.track{height:7px;background:var(--alt);border-radius:999px;overflow:hidden;margin:10px 0}
+.fill{height:100%;background:var(--primary);border-radius:999px;transition:width .25s ease}
+.q-list{display:grid;gap:6px;margin-top:8px}
+.q-item{display:flex;gap:10px;align-items:flex-start;background:var(--alt);padding:9px 11px;border-radius:12px;font-size:13px;cursor:pointer}
+.q-item input{width:18px;height:18px;margin-top:2px;accent-color:var(--primary);flex-shrink:0}
+.q-item.done span{text-decoration:line-through;color:var(--muted)}
+.task{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px;margin-bottom:9px}
+.task.done{opacity:.68}
+.task input[type=checkbox]{width:22px;height:22px;margin-top:2px;accent-color:var(--primary);flex-shrink:0;cursor:pointer}
+.t-body{flex:1;min-width:0}
+.t-title{font-weight:600;font-size:14px}
+.task.done .t-title{text-decoration:line-through;color:var(--muted)}
+.t-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--muted);margin-top:5px;align-items:center}
+.fb{margin-top:6px;background:var(--warn-bg);color:var(--warn-ink);padding:7px 10px;border-radius:10px;font-size:12px}
+.tabs-row{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.w-tab{white-space:nowrap;background:var(--surface);border:1px solid var(--border);color:var(--ink);border-radius:14px;padding:8px 14px;min-height:46px}
+.w-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.p-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.p-col{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px}
+.p-col h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--primary);margin-bottom:8px}
+.p-chip{background:var(--alt);border-radius:10px;padding:8px 9px;margin-bottom:7px;font-size:12px;cursor:pointer}
+.p-chip.done{text-decoration:line-through;opacity:.6}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--border);display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:20}
+nav.bottom button{flex:1;background:transparent;color:var(--muted);padding:9px 6px;font-size:12px}
+nav.bottom button.active{background:var(--soft);color:var(--primary)}
+dialog{border:1px solid var(--border);border-radius:20px;padding:18px;width:min(93vw,430px);background:var(--surface);color:var(--ink);margin:auto;max-height:90vh;overflow:auto}
+dialog::backdrop{background:rgba(0,0,0,.48)}
+label.f{display:block;font-size:12px;font-weight:600;margin-bottom:10px}
+label.f input,label.f select,label.f textarea{display:block;width:100%;margin-top:4px;padding:9px 11px;border:1px solid var(--border);border-radius:10px;background:var(--bg);color:var(--ink);font-size:14px}
+.pal-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.pal{border:2px solid var(--border);border-radius:14px;padding:10px;cursor:pointer;text-align:left;font-size:12px;font-weight:600}
+.pal.active{border-color:var(--primary)}
+.dots{display:flex;gap:5px;margin-bottom:6px}
+.dot{width:14px;height:14px;border-radius:50%}
+.toast{position:fixed;bottom:78px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:999px;font-size:12px;display:none;align-items:center;gap:10px;z-index:50;white-space:nowrap}
+.toast button{background:var(--primary);color:#fff;padding:5px 10px;min-height:28px;font-size:11px;border-radius:999px}
+.empty{text-align:center;color:var(--muted);padding:28px 14px;background:var(--surface);border:1px dashed var(--border);border-radius:16px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div class="hero-top">
+      <div class="eyebrow">Horizon 2027 · Vision Dashboard</div>
+      <button class="icon-btn" onclick="openSettings()">⚙ Style</button>
+    </div>
+    <h1 id="hName"></h1>
+    <div class="pills">
+      <span class="pill" id="hWeek"></span>
+      <span class="pill" id="hBudget"></span>
+      <span class="pill" id="hDone"></span>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<nav class="bottom">
+  <button id="n-week" onclick="setTab('week')">This Week</button>
+  <button id="n-goals" onclick="setTab('goals')">2027 Goals</button>
+  <button id="n-four" onclick="setTab('four')">First 4 Weeks</button>
+</nav>
+
+<dialog id="taskDlg">
+  <h3 id="tDlgTitle" style="font-family:Georgia,serif;margin-bottom:12px">Task</h3>
+  <input type="hidden" id="tId">
+  <label class="f">Title<input id="tTitle" required></label>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <label class="f">Week<input id="tWeek" type="number" min="1" max="52"></label>
+    <label class="f">Minutes<input id="tMin" type="number" min="5" max="240"></label>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+    <label class="f">Day<select id="tDay"><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option><option>Sun</option></select></label>
+    <label class="f">Goal<select id="tGoal"></select></label>
+  </div>
+  <label class="f">10-minute fallback<input id="tFb" placeholder="Quick win for busy days"></label>
+  <div class="row" style="margin-bottom:0">
+    <button type="button" class="btn-d" id="tDel" onclick="delTask()">Delete</button>
+    <div style="display:flex;gap:8px">
+      <button type="button" class="btn-s" onclick="taskDlg.close()">Cancel</button>
+      <button type="button" class="btn-p" onclick="saveTask()">Save</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="setDlg">
+  <h3 style="font-family:Georgia,serif;margin-bottom:12px">Style & Rhythm</h3>
+  <div class="pal-grid" id="palGrid"></div>
+  <label class="f">Dashboard title<input id="sName"></label>
+  <label class="f">Available weekly hours<input id="sBudget" type="number" step="0.5" min="1" max="40"></label>
+  <label class="f">10-minute reset rule<input id="sTip"></label>
+  <div class="row" style="margin-bottom:0">
+    <button type="button" class="btn-s" onclick="setDlg.close()">Close</button>
+    <button type="button" class="btn-p" onclick="saveSettings()">Save</button>
+  </div>
+</dialog>
+
+<div class="toast" id="toast"><span id="toastMsg"></span><button id="toastBtn" style="display:none">Undo</button></div>
+
+<script>
+const KEY = "horizon_2027_web_v1";
+const PALS = {
+  terracotta:{name:"Terracotta Horizon",bg:"#FAF5EE",surface:"#FFFCF8",alt:"#F1E8DC",ink:"#221813",muted:"#6A584C",primary:"#C2542D",soft:"#F6DFD4",sec:"#486B58",accent:"#CA8E2F",border:"#E4D8C9",wb:"#FBE9CF",wi:"#7B480A",ob:"#DDEAE1",oi:"#214A34"},
+  sage:{name:"Nordic Sage",bg:"#F3F6F3",surface:"#FCFEFC",alt:"#E6ECE7",ink:"#1A251F",muted:"#54645B",primary:"#336652",soft:"#D7EAE1",sec:"#537587",accent:"#B57855",border:"#D3DDD6",wb:"#F6E6D4",wi:"#6B3E16",ob:"#D7EAE1",oi:"#1A4332"},
+  midnight:{name:"Midnight Ink",bg:"#12151C",surface:"#1B1F29",alt:"#262B38",ink:"#F2EFE9",muted:"#B0B6C6",primary:"#E5AE58",soft:"#3F3017",sec:"#7CA5F8",accent:"#56B8A6",border:"#2E3546",wb:"#3B2E17",wi:"#F5CC84",ob:"#18362F",oi:"#8BE0CD"},
+  ocean:{name:"Ocean Linen",bg:"#F4F7F9",surface:"#FFFFFF",alt:"#E5EDF2",ink:"#142433",muted:"#4F6475",primary:"#1D5D8C",soft:"#D5E6F3",sec:"#3F9488",accent:"#D9694F",border:"#D2DFE8",wb:"#FCE4DC",wi:"#7D2E1B",ob:"#D5EBE7",oi:"#12473F"}
+};
+const SEED = {
+  profile:{name:"My 2027 Vision",budget:8,activeWeek:1,palette:"terracotta",layout:"cards",busy:false,tip:"Never miss twice — use the 10-minute fallback on packed days."},
+  goals:[
+    {id:1,title:"Ship 3 Portfolio Projects",cat:"Career",target:"3 live projects & senior review",start:"No public case studies",due:"Sep 2027",hrs:3,prio:1,post:false,q:["Ship project #1 MVP + write-up","Launch project #2 with feedback","Publish project #3 & site","Present outcomes in review"],qd:[true,false,false,false]},
+    {id:2,title:"Sub-25m 5K & Strength",cat:"Health",target:"3 workouts/wk & 5K under 25:00",start:"Occasional walks, ~30m pace",due:"Aug 2027",hrs:2.5,prio:2,post:false,q:["3x30m base runs/wk for 8 wks","Timed 5K under 27:30","Race 5K under 25:00","Maintain 2 strength + 2 runs"],qd:[false,false,false,false]},
+    {id:3,title:"Build €6,000 Safety Buffer",cat:"Finance",target:"Auto-save €400/mo & zero card debt",start:"€1,200 saved",due:"Dec 2027",hrs:1.5,prio:3,post:false,q:["Automate transfer, hit €2,400","Cut 3 subscriptions, hit €3,600","Mid-year review, hit €4,800","Lock €6,000 buffer"],qd:[false,false,false,false]},
+    {id:4,title:"Publish 24 Short Essays",cat:"Creative",target:"2 essays/month & 500 readers",start:"Scattered notes",due:"Dec 2027",hrs:1.5,prio:4,post:false,q:["Pick topic, publish 6 essays","Editing ritual, reach 12 essays","2 guest pieces, 300 readers","Compile best 10 into guide"],qd:[false,false,false,false]}
+  ],
+  tasks:[
+    {id:1,goalId:1,title:"Scope Project #1 MVP checklist",week:1,day:"Mon",min:45,fb:"List 3 user pain points.",done:true,moved:false},
+    {id:2,goalId:2,title:"Easy Zone-2 walk/jog + mobility",week:1,day:"Tue",min:35,fb:"10-min brisk walk after lunch.",done:true,moved:false},
+    {id:3,goalId:3,title:"Audit last 30 days of spending",week:1,day:"Wed",min:45,fb:"Flag 1 unused subscription.",done:false,moved:false},
+    {id:4,goalId:1,title:"Build clickable prototype",week:1,day:"Thu",min:90,fb:"Sketch 1 main screen on paper.",done:false,moved:false},
+    {id:5,goalId:2,title:"Bodyweight strength circuit",week:1,day:"Fri",min:30,fb:"3 rounds: squats, push-ups, plank.",done:false,moved:false},
+    {id:6,goalId:4,title:"Brainstorm 10 essay prompts",week:1,day:"Sat",min:45,fb:"Write 3 headline ideas.",done:false,moved:false},
+    {id:7,goalId:3,title:"Automate €400 payday transfer",week:1,day:"Sun",min:30,fb:"Confirm savings account number.",done:false,moved:false},
+    {id:8,goalId:1,title:"Wire data layer for Project #1",week:2,day:"Mon",min:90,fb:"Finish 1 small function.",done:false,moved:false},
+    {id:9,goalId:2,title:"Interval run: 6x1m fast, 2m easy",week:2,day:"Tue",min:35,fb:"10-min stretch + brisk walk.",done:false,moved:false},
+    {id:10,goalId:3,title:"Set 2027 monthly envelopes",week:2,day:"Wed",min:35,fb:"Write down top savings target.",done:false,moved:false},
+    {id:11,goalId:4,title:"Draft Essay #1 (600 words)",week:2,day:"Sat",min:60,fb:"Write the opening paragraph.",done:false,moved:false},
+    {id:12,goalId:1,title:"Polish UI & fix edge cases",week:3,day:"Mon",min:75,fb:"Pick top 3 polish items.",done:false,moved:false},
+    {id:13,goalId:2,title:"Steady 3.5 km conversational run",week:3,day:"Tue",min:40,fb:"10-min steady walk.",done:false,moved:false},
+    {id:14,goalId:3,title:"Renegotiate 1 utility bill",week:3,day:"Wed",min:30,fb:"Compare 1 alternative plan.",done:false,moved:false},
+    {id:15,goalId:4,title:"Edit & publish Essay #1",week:3,day:"Thu",min:60,fb:"Tighten title & first 2 lines.",done:false,moved:false},
+    {id:16,goalId:1,title:"Publish Project #1 case study",week:4,day:"Mon",min:75,fb:"Ask 1 peer for quick feedback.",done:false,moved:false},
+    {id:17,goalId:2,title:"Benchmark 5K check-in run",week:4,day:"Wed",min:40,fb:"10-min easy recovery walk.",done:false,moved:false},
+    {id:18,goalId:3,title:"Month-1 savings check-in",week:4,day:"Thu",min:30,fb:"Log current balance in 1 line.",done:false,moved:false},
+    {id:19,goalId:4,title:"Outline Essay #2",week:4,day:"Sat",min:45,fb:"Paste 3 bullets from notes.",done:false,moved:false}
+  ]
+};
+
+let S = load(), tab = "week", selWeek = S.profile.activeWeek || 1, lastMove = null;
+function load(){try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return JSON.parse(JSON.stringify(SEED))}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function applyPal(){
+  const p=PALS[S.profile.palette]||PALS.terracotta, r=document.documentElement.style;
+  [["--bg",p.bg],["--surface",p.surface],["--alt",p.alt],["--ink",p.ink],["--muted",p.muted],["--primary",p.primary],["--soft",p.soft],["--sec",p.sec],["--accent",p.accent],["--border",p.border],["--warn-bg",p.wb],["--warn-ink",p.wi],["--ok-bg",p.ob],["--ok-ink",p.oi]].forEach(([k,v])=>r.setProperty(k,v));
+}
+function toast(msg, undoFn){
+  toastMsg.textContent=msg;
+  toastBtn.style.display=undoFn?"inline-block":"none";
+  toastBtn.onclick=()=>{if(undoFn)undoFn();toastEl.style.display="none"};
+  toastEl.style.display="flex";
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>toastEl.style.display="none",undoFn?5000:2600);
+}
+const toastEl=document.getElementById("toast"), toastMsg=document.getElementById("toastMsg"), toastBtn=document.getElementById("toastBtn");
+function setTab(t){tab=t;render()}
+function toggleBusy(){S.profile.busy=!S.profile.busy;save();render()}
+function setLayout(l){S.profile.layout=l;save();render()}
+function toggleTask(id){const t=S.tasks.find(x=>x.id===id);if(t){t.done=!t.done;save();render()}}
+function toggleQ(gid,qi){const g=S.goals.find(x=>x.id===gid);if(g){g.qd[qi]=!g.qd[qi];save();render()}}
+function togglePost(gid){const g=S.goals.find(x=>x.id===gid);if(g){g.post=!g.post;save();render()}}
+function moveUnfinished(w){
+  const target=Math.min(52,w+1), ids=[];
+  S.tasks.forEach(t=>{if(t.week===w&&!t.done){ids.push(t.id);t.week=target;t.moved=true}});
+  if(!ids.length){toast("All tasks in Week "+w+" are done!");return}
+  lastMove={ids,from:w,to:target};
+  S.profile.activeWeek=target; selWeek=target; save(); render();
+  toast("Moved "+ids.length+" task(s) to Week "+target,()=>{
+    S.tasks.forEach(t=>{if(lastMove.ids.includes(t.id)){t.week=lastMove.from;t.moved=false}});
+    S.profile.activeWeek=lastMove.from; selWeek=lastMove.from; save(); render();
+  });
+}
+function goalTitle(id){const g=S.goals.find(x=>x.id===id);return g?g.cat:"General"}
+function openTask(id,defW){
+  tGoal.innerHTML='<option value="">General</option>'+S.goals.map(g=>`<option value="${g.id}">${esc(g.title)}</option>`).join("");
+  if(id==null){
+    tDlgTitle.textContent="Add Task"; tId.value=""; tTitle.value=""; tWeek.value=defW||S.profile.activeWeek;
+    tMin.value=30; tDay.value="Mon"; tGoal.value=S.goals[0]?.id||""; tFb.value=""; tDel.style.visibility="hidden";
+  }else{
+    const t=S.tasks.find(x=>x.id===id); if(!t)return;
+    tDlgTitle.textContent="Edit Task"; tId.value=t.id; tTitle.value=t.title; tWeek.value=t.week;
+    tMin.value=t.min; tDay.value=t.day; tGoal.value=t.goalId||""; tFb.value=t.fb||""; tDel.style.visibility="visible";
+  }
+  taskDlg.showModal();
+}
+function saveTask(){
+  const title=tTitle.value.trim(); if(!title)return;
+  const data={title,week:Math.max(1,Math.min(52,+tWeek.value||1)),min:Math.max(5,+tMin.value||30),day:tDay.value,goalId:tGoal.value?+tGoal.value:null,fb:tFb.value.trim()};
+  if(tId.value){const t=S.tasks.find(x=>x.id===+tId.value);if(t)Object.assign(t,data)}
+  else{S.tasks.push({id:Math.max(0,...S.tasks.map(x=>x.id))+1,...data,done:false,moved:false})}
+  taskDlg.close(); save(); render();
+}
+function delTask(){S.tasks=S.tasks.filter(x=>x.id!==+tId.value);taskDlg.close();save();render()}
+function openSettings(){
+  sName.value=S.profile.name; sBudget.value=S.profile.budget; sTip.value=S.profile.tip;
+  palGrid.innerHTML=Object.entries(PALS).map(([k,p])=>`<button type="button" class="pal ${S.profile.palette===k?"active":""}" style="background:${p.bg};color:${p.ink}" onclick="S.profile.palette='${k}';applyPal();openSettings()"><div class="dots"><span class="dot" style="background:${p.primary}"></span><span class="dot" style="background:${p.sec}"></span></div>${p.name}</button>`).join("");
+  setDlg.showModal();
+}
+function saveSettings(){S.profile.name=sName.value.trim()||"My 2027 Vision";S.profile.budget=Math.max(1,+sBudget.value||8);S.profile.tip=sTip.value.trim();setDlg.close();save();render()}
+function taskHtml(t){
+  return `<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask(${t.id})"><div class="t-body"><div class="t-title">${esc(t.title)}</div>${S.profile.busy&&t.fb?`<div class="fb"><strong>10-min fallback:</strong> ${esc(t.fb)}</div>`:""}<div class="t-meta"><span>${esc(t.day)} · ${S.profile.busy?10:t.min}m</span><span>· ${esc(goalTitle(t.goalId))}</span>${t.moved?'<span class="badge">Moved</span>':""}</div></div><button class="btn-s" style="padding:6px 10px;min-height:36px" onclick="openTask(${t.id})">Edit</button></div>`;
+}
+function capBanner(hrs){
+  const over=hrs-S.profile.budget;
+  if(over>0.05)return `<div class="banner warn"><div><h3>Over budget by ${over.toFixed(1)} hrs/week</h3><p>${hrs.toFixed(1)} of ${S.profile.budget.toFixed(1)} hrs allocated. Postpone a lower-priority goal to protect focus.</p></div><button class="btn-w" onclick="setTab('goals')">Review</button></div>`;
+  return `<div class="banner ok"><div><h3>Fits your schedule (${(-over).toFixed(1)} hrs spare)</h3><p>${hrs.toFixed(1)} of ${S.profile.budget.toFixed(1)} available hrs/week allocated.</p></div></div>`;
+}
+function render(){
+  applyPal();
+  const activeG=S.goals.filter(g=>!g.post), gHrs=activeG.reduce((s,g)=>s+g.hrs,0);
+  const wT=S.tasks.filter(t=>t.week===S.profile.activeWeek), done=wT.filter(t=>t.done).length;
+  hName.textContent=S.profile.name;
+  hWeek.textContent="Week "+S.profile.activeWeek;
+  hBudget.textContent=gHrs.toFixed(1)+" / "+S.profile.budget.toFixed(1)+" h/wk";
+  hDone.textContent=done+"/"+wT.length+" done";
+  ["week","goals","four"].forEach(k=>document.getElementById("n-"+k).className=tab===k?"active":"");
+  const app=document.getElementById("app");
+  if(tab==="week"){
+    const left=wT.length-done, mins=wT.reduce((s,t)=>s+(S.profile.busy?10:t.min),0);
+    app.innerHTML=`<div class="banner ${S.profile.busy?"warn":""}"><div><h3>${S.profile.busy?"10-Minute Fallback Mode ON":"Busy day? Switch to 10-min mode"}</h3><p>${esc(S.profile.tip)}</p></div><button class="${S.profile.busy?"btn-w":"btn-s"}" onclick="toggleBusy()">${S.profile.busy?"Full Plan":"10-Min Mode"}</button></div>`+
+    (gHrs>S.profile.budget+0.05?capBanner(gHrs):"")+
+    `<div class="row"><div><h2>This Week</h2><p class="meta">Week ${S.profile.activeWeek} · ${(mins/60).toFixed(1)}h · ${left} left</p></div><div style="display:flex;gap:6px"><button class="btn-s" onclick="moveUnfinished(${S.profile.activeWeek})">Move left →</button><button class="btn-p" onclick="openTask(null,${S.profile.activeWeek})">+ Task</button></div></div>`+
+    (wT.length?wT.map(taskHtml).join(""):'<div class="empty">Week '+S.profile.activeWeek+' is clear! Tap + Task to plan your next step.</div>');
+  }else if(tab==="goals"){
+    app.innerHTML=`<div class="row"><div><h2>My 2027 Goals</h2><p class="meta">${activeG.length} active · ${S.goals.length-activeG.length} postponed</p></div></div>`+
+    capBanner(gHrs)+
+    `<div class="seg"><button class="${S.profile.layout==="cards"?"active":""}" onclick="setLayout('cards')">Visual Cards</button><button class="${S.profile.layout==="planner"?"active":""}" onclick="setLayout('planner')">Planner View</button></div>`+
+    (S.profile.layout==="cards"?S.goals.map(g=>{
+      const hit=g.qd.filter(Boolean).length;
+      return `<div class="card ${g.post?"postponed":""}"><div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start"><div><span class="badge ${g.post?"muted":""}">${esc(g.cat)} · ${g.post?"Postponed":g.hrs+"h/wk"}</span><div class="g-title">${esc(g.title)}</div><div class="meta">Target: ${esc(g.target)} · Due ${esc(g.due)}</div><div class="meta">Start: ${esc(g.start)}</div></div><button class="btn-s" onclick="togglePost(${g.id})">${g.post?"Activate":"Postpone"}</button></div><div class="track"><div class="fill" style="width:${hit*25}%"></div></div><div class="q-list">${g.q.map((m,i)=>`<label class="q-item ${g.qd[i]?"done":""}"><input type="checkbox" ${g.qd[i]?"checked":""} onchange="toggleQ(${g.id},${i})"><span><strong>Q${i+1}:</strong> ${esc(m)}</span></label>`).join("")}</div></div>`;
+    }).join(""):`<div class="p-grid">${[0,1,2,3].map(i=>`<div class="p-col"><h4>Q${i+1} · ${["Jan–Mar","Apr–Jun","Jul–Sep","Oct–Dec"][i]}</h4>${activeG.map(g=>`<div class="p-chip ${g.qd[i]?"done":""}" onclick="toggleQ(${g.id},${i})"><strong>${esc(g.title)}</strong><br>${esc(g.q[i])}</div>`).join("")}</div>`).join("")}</div>`);
+  }else{
+    const maxW=Math.max(4,S.profile.activeWeek), fT=S.tasks.filter(t=>t.week===selWeek), fH=fT.reduce((s,t)=>s+t.min,0)/60;
+    app.innerHTML=`<div class="row"><h2>My First Four Weeks</h2></div><div class="tabs-row">${Array.from({length:maxW},(_,i)=>i+1).map(w=>`<button class="w-tab ${selWeek===w?"active":""}" onclick="selWeek=${w};render()">Week ${w}${S.profile.activeWeek===w?" •":""}</button>`).join("")}</div>`+
+    capBanner(fH)+
+    `<div class="row"><div class="meta">${fT.filter(t=>t.done).length}/${fT.length} done · ${fH.toFixed(1)}h</div><div style="display:flex;gap:6px"><button class="btn-s" onclick="moveUnfinished(${selWeek})">Roll → W${selWeek+1}</button><button class="btn-p" onclick="openTask(null,${selWeek})">+ Task</button></div></div>`+
+    (fT.length?fT.map(taskHtml).join(""):'<div class="empty">No tasks in Week '+selWeek+' yet.</div>');
+  }
+}
+render();
+</script>
+</body>
+</html>
+```
+
+*(Nota: se quiseres um **link online direto**, eu também já guardei este ficheiro em `/docs/index.html` no projeto — depois de enviares pelo botão **GitHub** abaixo, basta no GitHub ir a **Settings → Pages → Branch: `main`, pasta: `/docs` → Save** e em 1 minuto tens o teu site no ar para abrir no Chrome e adicionar ao ecrã inicial!)*
